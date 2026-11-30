@@ -58,13 +58,20 @@
     "@project-serum/anchor": {
       "nth-check": "2.0.1"
     },
+    "jayson": "^5.0.0",
+    "stream-json": "^3.9.0",
     "toml": ">=5.0.1",
     "uuid": "^11.1.1"
   },
   "pnpm": {
     "overrides": {
+      "jayson": "^5.0.0",
+      "stream-json": "^3.9.0",
       "toml": ">=5.0.1",
       "uuid": "^11.1.1"
+    },
+    "patchedDependencies": {
+      "@defillama/sdk": "patches/@defillama__sdk.patch"
     }
   },
   "description": "",
