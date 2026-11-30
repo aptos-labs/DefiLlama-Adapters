@@ -1,8 +1,8 @@
 const https = require("https");
 const { pipeline } = require("stream");
 const { parser } = require("stream-json");
-const { pick } = require("stream-json/filters/Pick");
-const { streamArray } = require("stream-json/streamers/StreamArray");
+const { pick } = require("stream-json/filters/pick.js");
+const { streamArray } = require("stream-json/streamers/stream-array.js");
 const sdk = require('@defillama/sdk');
 
 const BEACON_API_URL = "https://ethereum-beacon-api.publicnode.com/eth/v1/beacon/states/head/validators";
@@ -34,9 +34,9 @@ function streamBeaconValidators(_validatorKeys) {
 
         const pipelineStream = pipeline(
           res,
-          parser(),
-          pick({ filter: "data" }),
-          streamArray(),
+          parser.asStream(),
+          pick.asStream({ filter: "data" }),
+          streamArray.asStream(),
           (err) => {
             if (err) {
               reject(err);
